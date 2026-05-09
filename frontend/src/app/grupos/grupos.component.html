@@ -1,0 +1,91 @@
+<main>
+  <section>
+    <h1>Grupos de Pasanaku</h1>
+    <div class="actions">
+      <button (click)="addGrupo()" class="btn-add">+ Nuevo Grupo</button>
+    </div>
+
+    <div class="search-section">
+      <input
+        type="text"
+        placeholder="Buscar grupos..."
+        [(ngModel)]="searchTerm"
+        (input)="onSearchChange()"
+        class="search-input"
+      />
+    </div>
+
+    <p *ngIf="loading">Cargando grupos...</p>
+    <p *ngIf="error" class="error">{{ error }}</p>
+
+    <div *ngIf="showForm" class="form-modal">
+      <div class="form-content">
+        <h2>{{ editingGrupo ? 'Editar Grupo' : 'Nuevo Grupo' }}</h2>
+        <form (ngSubmit)="saveGrupo()">
+          <label>
+            Nombre del Grupo
+            <input type="text" [(ngModel)]="nombre" name="nombre" required />
+          </label>
+          <label>
+            Cantidad de Participantes
+            <input type="number" [(ngModel)]="cantidadParticipantes" name="cantidadParticipantes" required />
+          </label>
+          <label>
+            Monto de Aporte
+            <input type="number" [(ngModel)]="montoAporte" name="montoAporte" required />
+          </label>
+          <label>
+            Fecha de Inicio
+            <input type="date" [(ngModel)]="fechaInicio" name="fechaInicio" required />
+          </label>
+          <label>
+            Fecha de Fin
+            <input type="date" [(ngModel)]="fechaFin" name="fechaFin" required />
+          </label>
+          <div class="form-actions">
+            <button type="submit">Guardar</button>
+            <button type="button" (click)="cancelForm()">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div *ngIf="!loading && (!grupos || !grupos.length) && !showForm">No hay grupos registrados aún.</div>
+
+    <div *ngIf="showAddParticipantModal" class="form-modal">
+      <div class="form-content">
+        <h2>Agregar Participante a {{ selectedGrupoForParticipant?.nombre }}</h2>
+        <label>
+          Seleccionar Participante
+          <select [(ngModel)]="selectedParticipantId" name="participantId">
+            <option value="">-- Seleccione un participante --</option>
+            <option *ngFor="let p of participantes" [value]="p.id">
+              {{ p.nombre }} {{ p.apellido }}
+            </option>
+          </select>
+        </label>
+        <div class="form-actions">
+          <button (click)="addParticipantToGrupo()">Agregar</button>
+          <button (click)="closeAddParticipantModal()">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="!loading && (!grupos || !grupos.length) && !showForm">No hay grupos registrados aún.</div>
+
+    <div *ngFor="let grupo of grupos || []" class="grupo-item">
+      <h3>{{ grupo.nombre }}</h3>
+      <p>Participantes: {{ grupo.cantidadParticipantes }}</p>
+      <p>Monto: Bs. {{ grupo.montoAporte }}</p>
+      <p>Inicio: {{ grupo.fechaInicio | date:'shortDate' }}</p>
+      <p>Fin: {{ grupo.fechaFin | date:'shortDate' }}</p>
+      <p>Estado: {{ grupo.estado }}</p>
+      <div class="actions">
+        <button (click)="editGrupo(grupo)" class="btn-edit">Editar</button>
+        <button (click)="openAddParticipantModal(grupo)" class="btn-add-participant">+ Participante</button>
+        <button (click)="deleteGrupo(grupo.id)" class="btn-delete">Eliminar</button>
+      </div>
+      <hr />
+    </div>
+  </section>
+</main>

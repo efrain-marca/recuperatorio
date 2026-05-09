@@ -1,0 +1,67 @@
+<main>
+  <section>
+    <h1>Participantes de Pasanaku</h1>
+
+    <div class="actions-row">
+      <button (click)="openCreateForm()" class="primary-button">Nuevo participante</button>
+    </div>
+
+    <div class="search-section">
+      <input
+        type="text"
+        placeholder="Buscar participantes..."
+        [(ngModel)]="searchTerm"
+        (input)="onSearchChange()"
+        class="search-input"
+      />
+    </div>
+
+    <section *ngIf="formVisible" class="form-panel">
+      <h2>{{ selectedParticipante ? 'Editar participante' : 'Nuevo participante' }}</h2>
+      <div *ngIf="formError" class="error">{{ formError }}</div>
+
+      <label>
+        Nombre
+        <input type="text" [(ngModel)]="nombre" name="nombre" />
+      </label>
+      <label>
+        Apellido
+        <input type="text" [(ngModel)]="apellido" name="apellido" />
+      </label>
+      <label>
+        Email
+        <input type="email" [(ngModel)]="email" name="email" />
+      </label>
+      <label>
+        Estado
+        <select [(ngModel)]="estado" name="estado">
+          <option [ngValue]="true">Activo</option>
+          <option [ngValue]="false">Inactivo</option>
+        </select>
+      </label>
+
+      <div class="form-actions">
+        <button (click)="saveParticipante()" [disabled]="saving" class="primary-button">
+          {{ selectedParticipante ? 'Actualizar' : 'Crear' }}
+        </button>
+        <button (click)="cancelForm()" type="button">Cancelar</button>
+      </div>
+    </section>
+
+    <p *ngIf="loading">Cargando participantes...</p>
+    <p *ngIf="error" class="error">{{ error }}</p>
+
+    <div *ngIf="!loading && !participantes.length">No hay participantes registrados aún.</div>
+
+    <div *ngFor="let participante of participantes" class="participante-item">
+      <h3>{{ participante.nombre }} {{ participante.apellido }}</h3>
+      <p>Email: {{ participante.email || 'No disponible' }}</p>
+      <p>Estado: {{ participante.estado }}</p>
+      <div class="item-actions">
+        <button (click)="openEdit(participante)">Editar</button>
+        <button (click)="deleteParticipante(participante.id)">Eliminar</button>
+      </div>
+      <hr />
+    </div>
+  </section>
+</main>

@@ -1,0 +1,39 @@
+<main class="panel-page">
+  <section class="panel-header">
+    <h1>Reportes del pasanaku</h1>
+    <div class="panel-actions">
+      <button (click)="loadSummary()" class="primary-button">Recargar</button>
+      <a routerLink="/dashboard">Volver al dashboard</a>
+    </div>
+  </section>
+
+  <section *ngIf="loading" class="panel-loading">Cargando reportes...</section>
+  <section *ngIf="error" class="panel-error">{{ error }}</section>
+
+  <section *ngIf="!loading && !error" class="summary-grid">
+    <article class="summary-card">
+      <h2>{{ summary.grupos }}</h2>
+      <p>Grupos activos</p>
+    </article>
+    <article class="summary-card">
+      <h2>{{ summary.participantes }}</h2>
+      <p>Participantes registrados</p>
+    </article>
+    <article class="summary-card">
+      <h2>{{ summary.pagos }}</h2>
+      <p>Pagos registrados</p>
+    </article>
+    <article class="summary-card">
+      <h2>{{ summary.rondas }}</h2>
+      <p>Rondas completadas</p>
+    </article>
+    <article class="summary-card">
+      <h2>{{ summary.deudores }}</h2>
+      <p>Deudores pendientes</p>
+    </article>
+    <article class="summary-card">
+      <h2>Bs. {{ summary.totalRecaudado }}</h2>
+      <p>Total recaudado</p>
+    </article>
+  </section>
+</main>

@@ -1,0 +1,70 @@
+<main>
+  <section>
+    <h1>Rondas de Pasanaku</h1>
+
+    <div class="actions-row">
+      <button (click)="openCreateForm()" class="primary-button">Nueva ronda</button>
+    </div>
+
+    <div class="search-section">
+      <input
+        type="text"
+        placeholder="Buscar rondas..."
+        [(ngModel)]="searchTerm"
+        (input)="onSearchChange()"
+        class="search-input"
+      />
+    </div>
+
+    <section *ngIf="formVisible" class="form-panel">
+      <h2>{{ selectedRonda ? 'Editar ronda' : 'Nueva ronda' }}</h2>
+      <div *ngIf="formError" class="error">{{ formError }}</div>
+
+      <label>
+        Nombre de ronda
+        <input type="text" [(ngModel)]="ronda" name="ronda" />
+      </label>
+      <label>
+        Fecha
+        <input type="date" [(ngModel)]="fechaRonda" name="fechaRonda" />
+      </label>
+      <label>
+        Monto total
+        <input type="number" [(ngModel)]="montoTotal" name="montoTotal" />
+      </label>
+      <label>
+        Participante
+        <select [(ngModel)]="participanteId" name="participanteId">
+          <option value="">Seleccione un participante</option>
+          <option *ngFor="let participante of participantes" [value]="participante.id">
+            {{ participante.nombre }} {{ participante.apellido }}
+          </option>
+        </select>
+      </label>
+
+      <div class="form-actions">
+        <button (click)="saveRonda()" [disabled]="saving" class="primary-button">
+          {{ selectedRonda ? 'Actualizar' : 'Crear' }}
+        </button>
+        <button (click)="cancelForm()" type="button">Cancelar</button>
+      </div>
+    </section>
+
+    <p *ngIf="loading">Cargando rondas...</p>
+    <p *ngIf="error" class="error">{{ error }}</p>
+
+    <div *ngIf="!loading && !rondas.length">No hay rondas registradas aún.</div>
+
+    <div *ngFor="let ronda of rondas" class="ronda-item">
+      <h3>{{ ronda.ronda }}</h3>
+      <p>Fecha: {{ ronda.fechaRonda | date:'shortDate' }}</p>
+      <p>Monto Total: Bs. {{ ronda.montoTotal }}</p>
+      <p>Participante: {{ ronda.participante?.nombre || 'Sin participante' }} {{ ronda.participante?.apellido || '' }}</p>
+      <div class="item-actions">
+        <button (click)="openEdit(ronda)">Editar</button>
+        <button (click)="deleteRonda(ronda.id)">Eliminar</button>
+      </div>
+      <hr />
+    </div>
+  </section>
+</main>

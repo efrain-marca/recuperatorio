@@ -1,0 +1,35 @@
+.panel-page {
+  padding: 1.5rem;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.panel-actions button,
+.panel-actions a {
+  background: #0057d9;
+  color: #fff;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  text-decoration: none;
+}
+
+.profile-card,
+.panel-empty {
+  background: #fff;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.panel-empty a {
+  display: inline-block;
+  margin-top: 1rem;
+  color: #0057d9;
+}

@@ -1,0 +1,44 @@
+<main>
+  <section>
+    <h1>Dashboard - Sistema de Pasanaku</h1>
+    <div class="actions">
+      <button (click)="logout()">Cerrar sesión</button>
+    </div>
+    <p>Has iniciado sesión correctamente.</p>
+    <p *ngIf="userName">Bienvenido, {{ userName }}.</p>
+
+    <section class="dashboard-grid">
+      <div class="dashboard-card">
+        <h2>Grupos</h2>
+        <p>Administrar grupos de pasanaku</p>
+        <a routerLink="/grupos" class="btn-primary">Ver Grupos</a>
+      </div>
+
+      <div class="dashboard-card">
+        <h2>Participantes</h2>
+        <p>Gestionar participantes</p>
+        <a routerLink="/participantes" class="btn-primary">Ver Participantes</a>
+      </div>
+
+      <div class="dashboard-card">
+        <h2>Rondas</h2>
+        <p>Controlar rondas y turnos</p>
+        <a routerLink="/rondas" class="btn-primary">Ver Rondas</a>
+      </div>
+
+      <div class="dashboard-card">
+        <h2>Pagos</h2>
+        <p>Registrar aportes</p>
+        <a routerLink="/pagos" class="btn-primary">Ver Pagos</a>
+      </div>
+
+      <div class="dashboard-card">
+        <h2>Deudores</h2>
+        <p>Controlar deudas pendientes</p>
+        <a routerLink="/deudores" class="btn-primary">Ver Deudores</a>
+      </div>
+
+
+    </section>
+  </section>
+</main>

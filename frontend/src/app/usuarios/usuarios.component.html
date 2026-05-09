@@ -1,0 +1,23 @@
+<main class="panel-page">
+  <section class="panel-header">
+    <h1>Usuarios</h1>
+    <div class="panel-actions">
+      <a routerLink="/dashboard">Volver al dashboard</a>
+      <button (click)="logout()">Cerrar sesión</button>
+    </div>
+  </section>
+
+  <section *ngIf="userName; else guest" class="profile-card">
+    <h2>{{ userName }}</h2>
+    <p><strong>ID:</strong> {{ userId }}</p>
+    <p><strong>Email:</strong> {{ userEmail || 'No disponible' }}</p>
+  </section>
+
+  <ng-template #guest>
+    <section class="panel-empty">
+      <p>No hay sesión iniciada.</p>
+      <a routerLink="/login">Iniciar sesión</a>
+      <a routerLink="/register">Registrarse</a>
+    </section>
+  </ng-template>
+</main>

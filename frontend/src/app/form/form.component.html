@@ -1,0 +1,42 @@
+<main>
+  <section>
+    <h1>{{ isEditing ? 'Editar Formulario' : 'Crear Nuevo Formulario' }}</h1>
+
+    <p *ngIf="error" class="error">{{ error }}</p>
+    <p *ngIf="success" class="success">{{ success }}</p>
+
+    <form (ngSubmit)="onSubmit()">
+
+      <div class="form-group">
+        <label for="nombre">Nombre:</label>
+        <input
+          type="text"
+          id="nombre"
+          [(ngModel)]="formData.nombre"
+          name="nombre"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="apellido">Apellido:</label>
+        <input
+          type="text"
+          id="apellido"
+          [(ngModel)]="formData.apellido"
+          name="apellido"
+          required
+        />
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" [disabled]="loading">
+          {{ loading ? 'Procesando...' : isEditing ? 'Actualizar' : 'Crear' }}
+        </button>
+        <button type="button" (click)="cancel()" [disabled]="loading">
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </section>
+</main>

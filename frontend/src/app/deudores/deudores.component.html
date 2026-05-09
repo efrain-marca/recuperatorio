@@ -1,0 +1,30 @@
+<main>
+  <section>
+    <h1>Deudores de Pasanaku</h1>
+
+    <div class="search-section">
+      <input
+        type="text"
+        placeholder="Buscar deudores..."
+        [(ngModel)]="searchTerm"
+        (input)="onSearchChange()"
+        class="search-input"
+      />
+    </div>
+
+    <p *ngIf="loading">Cargando deudores...</p>
+    <p *ngIf="error" class="error">{{ error }}</p>
+
+    <div *ngIf="!loading && !deudores.length">No hay deudores registrados aún.</div>
+
+    <div *ngFor="let deudor of deudores" class="deudor-item">
+      <h3>Deudor ID: {{ deudor.id }}</h3>
+      <p>Participante ID: {{ deudor.participanteId }}</p>
+      <p>Ronda ID: {{ deudor.rondaId }}</p>
+      <p>Monto Deuda: Bs. {{ deudor.montoDeuda }}</p>
+      <p>Fecha: {{ deudor.fechaDeuda | date:'shortDate' }}</p>
+      <p>Estado: {{ deudor.estado }}</p>
+      <hr />
+    </div>
+  </section>
+</main>
